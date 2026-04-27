@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://h520g4myjf3"]
+
+[ext_resource type="Script" uid="uid://bvplfnc8kf1je" path="res://csVersion/scripts/Player.cs" id="1_h7rqj"]
+[ext_resource type="Texture2D" uid="uid://5125gbqtp70r" path="res://assets/dodge_the_creeps_2d_assets/art/playerGrey_walk1.png" id="1_n6qpv"]
+[ext_resource type="Texture2D" uid="uid://dch404huxsyw" path="res://assets/dodge_the_creeps_2d_assets/art/playerGrey_up1.png" id="1_tt75w"]
+[ext_resource type="Texture2D" uid="uid://1d3ydfer6i1u" path="res://assets/dodge_the_creeps_2d_assets/art/playerGrey_up2.png" id="2_h7rqj"]
+[ext_resource type="Texture2D" uid="uid://djlic3dxkg8ca" path="res://assets/dodge_the_creeps_2d_assets/art/playerGrey_walk2.png" id="2_ndtuh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3fmn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tt75w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_h7rqj")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n6qpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ndtuh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tt75w"]
+radius = 48.0
+height = 128.0
+
+[node name="Player" type="Area2D" unique_id=154496067]
+script = ExtResource("1_h7rqj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=489778793]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_y3fmn")
+animation = &"walk"
+frame_progress = 0.24355166
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262802247]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_tt75w")

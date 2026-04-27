@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bnxmugprhjnna" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://bwlgt0ug1xbxa" path="res://scenes/mob.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://drpjbdbdcmbjr" path="res://scenes/hud.tscn" id="4_jyhfs"]
-[ext_resource type="AudioStream" uid="uid://d8vay8qywlef" path="res://assets/dodge_the_creeps_2d_assets/art/gameover.wav" id="6_tefeu"]
 
 [sub_resource type="Curve2D" id="Curve2D_o5qli"]
 _data = {
@@ -68,4 +67,3 @@ position = Vector2(8, 0)
 stream = SubResource("AudioStreamOggVorbis_tbgi4")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=206312496]
-stream = ExtResource("6_tefeu")

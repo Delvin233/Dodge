@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cbopgkmhr4gdd"]
+
+[ext_resource type="Script" uid="uid://c5hv3ihynorq6" path="res://csVersion/scripts/Main.cs" id="1_jcwqn"]
+[ext_resource type="PackedScene" uid="uid://h520g4myjf3" path="res://csVersion/scenes/player.tscn" id="1_wq2ij"]
+[ext_resource type="PackedScene" uid="uid://bupxtctqhft4h" path="res://csVersion/scenes/mob.tscn" id="2_jgk3l"]
+[ext_resource type="PackedScene" uid="uid://dvne4hg7iqdf0" path="res://csVersion/scenes/hud.tscn" id="3_jgk3l"]
+
+[sub_resource type="Curve2D" id="Curve2D_om5il"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -8, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, -8)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1511493133]
+script = ExtResource("1_jcwqn")
+MobScene = ExtResource("2_jgk3l")
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=615314202]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37620002, 0.41403997, 0.66, 1)
+
+[node name="Player" parent="." unique_id=154496067 instance=ExtResource("1_wq2ij")]
+position = Vector2(256, 456)
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1181374461]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1378536174]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1159481174]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=45846878]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=1827465726]
+curve = SubResource("Curve2D_om5il")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=240898057]
+position = Vector2(0, -8)
+rotation = 0.016665123
+
+[node name="HUD" parent="." unique_id=1932073718 instance=ExtResource("3_jgk3l")]
